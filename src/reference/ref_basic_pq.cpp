@@ -131,7 +131,7 @@ void PriorityQueue::merge(std::vector<int>& arr, int left, int mid, int right) {
 }
 
 void PriorityQueue::merge_sort(std::vector<int>& arr, int left, int right) {
-  if(left <= right) return;
+  if(left >= right) return;
   int mid = left +(right - left) / 2 ;
   merge_sort(arr, left, mid);
   merge_sort(arr, mid + 1, right);
