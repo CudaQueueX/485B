@@ -101,8 +101,10 @@ std::vector<Node> Graph::get_neighbours(std::pair<int, int> node) const {
 int Graph::distance_calculation(Node update_node, std::pair<int,int> start, std::pair<int,int> end, std::string heuristic) {
     if(heuristic == "euclidean") {
         update_node.h = distance_euclidean({update_node.x, update_node.y}, end);
+    } else {
+        update_node.h = distance_manhattan({update_node.x, update_node.y}, end);
     }
-    return update_node.h = distance_manhattan({update_node.x, update_node.y}, end);
+    return update_node.h;
 }
 
 // Update the Graph implementation for improved clarity and correctness
